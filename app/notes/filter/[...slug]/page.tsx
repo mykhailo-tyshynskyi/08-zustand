@@ -17,7 +17,7 @@ type Props = {
 export async function generateMetadata ({params}:Props):Promise<Metadata> {
 const { slug } = await params;
 
-  const tag: string | null = slug[0] === "all" ? null : slug[0];
+const tag: string | null = slug[0] === "all" ? "All" : slug[0];
 return {
   title:`Notes - ${tag}`,
   description:`Browse notes taged with ${tag}. NotesHUB allows yuo to filter yuor notes based on specific tags.`,

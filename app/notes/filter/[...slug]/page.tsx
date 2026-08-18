@@ -1,4 +1,7 @@
 import { fetchNotes } from "@/lib/api";
+import type { Metadata } from "next";
+
+
 
 import NotesClient from "./Notes.client";
 import {
@@ -10,6 +13,31 @@ import {
 type Props = {
   params: Promise<{ slug: string[] }>;
 };
+
+export async function generateMetadata ({params}:Props):Promise<Metadata> {
+const { slug } = await params;
+
+  const tag: string | null = slug[0] === "all" ? null : slug[0];
+return {
+  title:`Notes - ${tag}`,
+  description:`Browse notes taged with ${tag}. NotesHUB allows yuo to filter yuor notes based on specific tags.`,
+  openGraph: {
+    title: `Notes - ${tag}`,
+    description: `Browse notes taged with ${tag}. NotesHUB allows yuo to filter yuor notes based on specific tags.`,
+    url: `https://notehub.com/notes/filter/${tag}`,
+    images: [
+      {
+        url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+        width: 1536,
+        height: 1024,
+        alt: "NoteHUB",
+      },
+    ],
+  },
+}
+
+}
+
 
 async function Notes({ params }: Props) {
   const { slug } = await params;

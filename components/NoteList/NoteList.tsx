@@ -17,7 +17,7 @@ export default function NoteList({ notes }: NoteListProps) {
     mutationFn: deleteNote,
     onSuccess: () => {
       console.log("Deleted");
-      queryClient.invalidateQueries({ queryKey: ["note"] });
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
     },
     onError: (error) => {
       console.log(error);
@@ -27,7 +27,7 @@ export default function NoteList({ notes }: NoteListProps) {
   const handleDelete = (id: string) => {
     setDeletingId(id);
     deleteNoteM.mutate(id);
-  };
+      };
 
   return (
     <ul className={css.list}>

@@ -10,6 +10,7 @@ import NoteForm from "@/components/NoteForm/NoteForm";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import { useDebouncedCallback } from "use-debounce";
 import { Spin } from "antd";
+import { useRouter } from 'next/navigation';
 
 interface NotesClientProps {
   tag: string | null;
@@ -18,8 +19,10 @@ interface NotesClientProps {
 function NotesClient({tag}: NotesClientProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const router = useRouter()
+
   const handleCreateClick = () => {
-    setIsModalOpen(true);
+    router.push('/notes/action/create')
   };
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -85,9 +88,7 @@ function NotesClient({tag}: NotesClientProps) {
         >
           {
             <NoteForm
-              onClose={() => {
-                setIsModalOpen(false);
-              }}
+           
             />
           }
         </Modal>

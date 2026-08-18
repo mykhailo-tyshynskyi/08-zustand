@@ -20,10 +20,10 @@ const { slug } = await params;
 const tag: string | null = slug[0] === "all" ? "All" : slug[0];
 return {
   title:`Notes - ${tag}`,
-  description:`Browse notes taged with ${tag}. NotesHUB allows yuo to filter yuor notes based on specific tags.`,
+  description:`Browse notes tagged with ${tag}. NotesHUB allows you to filter your notes based on specific tags.`,
   openGraph: {
     title: `Notes - ${tag}`,
-    description: `Browse notes taged with ${tag}. NotesHUB allows yuo to filter yuor notes based on specific tags.`,
+    description: `Browse notes tagged with ${tag}. NotesHUB allows you to filter your notes based on specific tags.`,
     url: `https://notehub.com/notes/filter/${tag}`,
     images: [
       {

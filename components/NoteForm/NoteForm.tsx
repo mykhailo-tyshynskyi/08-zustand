@@ -69,7 +69,7 @@ const handleChange = (event:React.ChangeEvent<HTMLInputElement | HTMLTextAreaEle
     <form className={css.form} action={handleSubmit}>
       <div className={css.formGroup}>
         <label htmlFor="title">Title</label>
-        <input id="title" type="text" name="title" className={css.input} defaultValue={draft.title} onChange={handleChange}/>
+        <input id="title" type="text" name="title" className={css.input} value={draft.title} onChange={handleChange}/>
       </div>
 
       <div className={css.formGroup}>
@@ -79,7 +79,7 @@ const handleChange = (event:React.ChangeEvent<HTMLInputElement | HTMLTextAreaEle
           name="content"
           rows={8}
           className={css.textarea}
-          defaultValue={draft.content}
+          value={draft.content}
           onChange={handleChange}
         />
       </div>

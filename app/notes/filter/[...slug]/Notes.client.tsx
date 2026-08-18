@@ -17,8 +17,7 @@ interface NotesClientProps {
 }
 
 function NotesClient({tag}: NotesClientProps) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
+  
   const router = useRouter()
 
   const handleCreateClick = () => {
@@ -80,20 +79,7 @@ function NotesClient({tag}: NotesClientProps) {
         )}
       </Spin>
 
-      {isModalOpen && (
-        <Modal
-          onClose={() => {
-            setIsModalOpen(false);
-          }}
-        >
-          {
-            <NoteForm
-           
-            />
-          }
-        </Modal>
-      )}
-    </div>
+          </div>
   );
 }
 
